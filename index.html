@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ❤️</title>
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none;
+}
+
+#loginScreen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 20px;
+    border: none;
+    margin: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff2e63;
+    font-size: 1.4rem;
+    width: 220px;
+}
+
+#noBtn {
+    background: #444;
+    width: 50px;
+    font-size: 0.8rem;
+    position: relative;
+}
+
+.gallery img {
+    width: 250px;
+    margin: 10px;
+    border-radius: 20px;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+}
+
+#mainContent {
+    padding: 20px;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+#celebration {
+    font-size: 2rem;
+    margin-top: 20px;
+}
+
+.heart {
+    position: fixed;
+    color: pink;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+    <h2>Enter The Secret Code 💌</h2>
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" class="hidden">
+
+    <h1>Will You Be My Valentine? ❤️</h1>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" autoplay loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Photo Gallery -->
+    <div class="gallery">
+        <img src="Ada.jpeg">
+        <img src="ada1.jpeg">
+        
+    </div>
+
+    <!-- Optional Video -->
+ <video width="300" controls>
+  <source src="ada2.mp4" type="video/mp4">
+</video>
+<video width="300" controls>
+  <source src="ada3.mp4" type="video/mp4">
+</video>
+
+
+    <br><br>
+
+    <button id="yesBtn">YES 💘</button>
+    <button id="noBtn">No</button>
+
+    <div id="celebration"></div>
+
+</div>
+
+<script>
+
+const correctPassword = "ourmemory";  // CHANGE THIS
+
+function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("mainContent").classList.remove("hidden");
+    } else {
+        document.getElementById("error").innerText = "Wrong password... try again ❤️";
+    }
+}
+
+document.getElementById("yesBtn").addEventListener("click", function() {
+    document.getElementById("celebration").innerHTML =
+        "You just made me the happiest person alive 💖";
+
+    startHearts();
+});
+
+document.getElementById("noBtn").addEventListener("mouseover", function() {
+    this.style.position = "absolute";
+    this.style.top = Math.random() * window.innerHeight + "px";
+    this.style.left = Math.random() * window.innerWidth + "px";
+});
+
+function startHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
